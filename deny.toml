@@ -12,11 +12,15 @@ version = 2
 yanked = "deny"
 ignore = [
     # zvariant / zbus_names / zvariant_derive were merged into zbus 6.
-    # They come from zbus 5 through ksni (tray only, never in nuaged/nuage);
-    # no upgrade is possible until ksni moves to zbus 6.
-    { id = "RUSTSEC-2026-0370", reason = "zbus 5 via ksni, tray only; waiting for ksni on zbus 6" },
-    { id = "RUSTSEC-2026-0371", reason = "zbus 5 via ksni, tray only; waiting for ksni on zbus 6" },
-    { id = "RUSTSEC-2026-0372", reason = "zbus 5 via ksni, tray only; waiting for ksni on zbus 6" },
+    # They come from zbus 5, through ksni (tray), ashpd (tray, window) and
+    # oo7 (keyring, in nuaged). ksni 0.4, ashpd 0.14 and oo7 0.7 use zbus 6:
+    # to remove with that upgrade, which needs Rust 1.95.
+    { id = "RUSTSEC-2026-0370", reason = "zbus 5 via ksni, ashpd and oo7; until the upgrade to zbus 6" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus 5 via ksni, ashpd and oo7; until the upgrade to zbus 6" },
+    { id = "RUSTSEC-2026-0372", reason = "zbus 5 via ksni, ashpd and oo7; until the upgrade to zbus 6" },
+    # Denial of service by a program already running in the user's session:
+    # it can cut Nuage off from D-Bus, without access to any data.
+    { id = "RUSTSEC-2026-0724", reason = "local denial of service only; fixed in zbus 6.9, until the upgrade" },
 ]
 
 [licenses]
