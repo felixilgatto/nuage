@@ -4,6 +4,8 @@ Notable changes of Nuage. Versions follow [semantic versioning](https://semver.o
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-27
+
 - Folders mount again after logging in: when Nuage started just before the
   desktop was ready, it could take a wrong password for its settings and
   show "unable to decrypt configuration". Accounts already affected work

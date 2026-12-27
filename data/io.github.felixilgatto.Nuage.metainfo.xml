@@ -89,6 +89,14 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.5" date="2026-12-27">
+      <description>
+        <ul>
+          <li>Folders mount again after logging in: when Nuage started just before the desktop was ready, it could take a wrong password for its settings and show "unable to decrypt configuration". Accounts already affected work again without signing in.</li>
+          <li>Google Drive setup: the steps say that a "Desktop app" client needs no redirect URL, and the guide gives the address to enter for a "Web application" client.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.4" date="2026-11-19">
       <description>
         <ul>
