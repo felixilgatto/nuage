@@ -246,7 +246,11 @@ natively), creating a random one if needed, encrypts a plain
 `rclone.conf` once (`rclone config encryption set --password-command`), and
 passes it to rcd as `RCLONE_CONFIG_PASS`. Without a keyring (headless, or
 `NUAGE_KEYRING=off`), the file stays plain in mode `0600` and
-`StatusReport.config_encrypted` is `false`. An encrypted file whose keyring
+`StatusReport.config_encrypted` is `false`. In the Flatpak, a desktop
+without the Secret portal falls back to the Secret Service, a separate store.
+As the portal may only be late (at login), a password is used only if it opens
+the file (`rclone config encryption check`), and none is created for a file
+already encrypted. An encrypted file whose keyring
 does not answer (at login, the portal or the keyring may not be ready, or
 the keyring waits to be unlocked) does not stop the daemon: it serves
 clients and tries again every 5 s (each try waiting up to 2 min for an unlock

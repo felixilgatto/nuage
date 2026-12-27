@@ -4,6 +4,11 @@ Notable changes of Nuage. Versions follow [semantic versioning](https://semver.o
 
 ## [Unreleased]
 
+- Folders mount again after logging in: when Nuage started just before the
+  desktop was ready, it could take a wrong password for its settings and
+  show "unable to decrypt configuration". Accounts already affected work
+  again without signing in.
+
 ## [0.2.4] - 2026-11-19
 
 - The OneDrive Personal Vault no longer fills the log with an error at

@@ -587,7 +587,7 @@ Upload error, expired token, full cache, offline conflict (v1.1). In headless mo
 
 ## Security and storage
 
-- `rclone.conf` is encrypted with `RCLONE_CONFIG_PASS`. The password is stored in the keyring: Secret portal (`ashpd`) in the Flatpak, Secret Service (`org.freedesktop.secrets`) in native mode if it is available.
+- `rclone.conf` is encrypted with `RCLONE_CONFIG_PASS`. The password is stored in the keyring: Secret portal (`ashpd`) in the Flatpak (the Secret Service on a desktop without that portal), Secret Service (`org.freedesktop.secrets`) in native mode if it is available.
 - **Headless without a keyring**: `rclone.conf` is not encrypted but protected with `0600` (like rclone by default). `nuage status` reports it and the README explains it.
 - rclone obscures passwords (WebDAV, Nextcloud, Proton) in a reversible way, but not S3 secret keys or OAuth tokens: only the encryption of `rclone.conf` really protects them.
 - rc API on 127.0.0.1, random port and credentials at every launch, never `--rc-no-auth`.
