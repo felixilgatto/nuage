@@ -32,8 +32,16 @@ fi
 
 status=0
 check() {
-    out=$($lint "$@" 2>&1) || true
+    # The report is on stdout; GLib may write warnings to stderr. No report
+    # from a linter that failed is an error, not a clean result.
+    failed=0
+    out=$($lint "$@") || failed=1
     printf '%s\n' "$out"
+    if [ "$failed" = 1 ] && [ -z "$out" ]; then
+        echo "flatpak-builder-lint $1: failed without a report" >&2
+        status=1
+        return
+    fi
     printf '%s' "$out" | UNPUBLISHED=$unpublished python3 -c '
 import json, os, sys
 tolerated = {
