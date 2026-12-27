@@ -8,6 +8,9 @@ Notable changes of Nuage. Versions follow [semantic versioning](https://semver.o
   desktop was ready, it could take a wrong password for its settings and
   show "unable to decrypt configuration". Accounts already affected work
   again without signing in.
+- Google Drive setup: the steps say that a "Desktop app" client needs no
+  redirect URL, and the guide gives the address to enter for a "Web
+  application" client.
 
 ## [0.2.4] - 2026-11-19
 

@@ -25,6 +25,12 @@ The desktop app walks you through these same steps.
    click **Create client**, choose the type **Desktop app**, and create it.
    Copy the **Client ID** and the **Client secret**.
 
+   A **Desktop app** client needs no redirect URL. If Google asks for one,
+   another type is selected: go back and choose **Desktop app**. If you
+   prefer to keep a **Web application** client, add exactly this address
+   under **Authorized redirect URIs**, with the slash at the end:
+   `http://127.0.0.1:53682/`
+
 Nuage asks Google for access to your Drive files only (`drive` scope), no
 other Google service.
 

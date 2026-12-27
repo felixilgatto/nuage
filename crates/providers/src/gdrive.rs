@@ -110,7 +110,7 @@ impl Provider for GoogleDrive {
                 "https://console.cloud.google.com/auth/audience",
             ),
             step(
-                "Create a client of type Desktop app, then copy its ID and secret below",
+                "Create a client of type Desktop app (it needs no redirect URL), then copy its ID and secret below",
                 "https://console.cloud.google.com/auth/clients",
             ),
         ]

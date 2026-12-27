@@ -16,6 +16,9 @@
 - **Google asks you to sign in every week**: your OAuth app is still in
   *Testing*; publish it (step 4 of [GOOGLE_OAUTH.md](GOOGLE_OAUTH.md)), then
   run `nuage account reconnect "Google Drive"`.
+- **Google says "redirect_uri_mismatch" when you sign in**: your client is
+  not of the type **Desktop app**. Create one of that type (step 5 of
+  [GOOGLE_OAUTH.md](GOOGLE_OAUTH.md)), which needs no redirect URL.
 - **"… refused the connection" when adding an account** (Nextcloud,
   WebDAV, S3, Proton Drive): one of the values is wrong, and nothing was
   added. Common
